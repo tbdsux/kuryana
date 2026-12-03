@@ -194,6 +194,15 @@ def test_calendar_numbers_with_commas() -> None:
     assert item["rating"] is None
 
 
+def test_calendar_lazy_cover_uses_data_src() -> None:
+    html = (
+        '<div class="episode-card-large"><img src="a.jpg"></div>'
+        '<div class="episode-card-large"><img class="lazy" data-src="b.jpg"></div>'
+        '<div class="episode-card-large"><img></div>'
+    )
+    assert [i["cover"] for i in parse_quarter(html)] == ["a.jpg", "b.jpg", None]
+
+
 # --- round 2 ---
 
 

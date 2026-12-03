@@ -87,7 +87,7 @@ def test_seasonal() -> None:
     items = response.json()
     assert len(items) > 0
     assert {"Drama", "Movie"} <= {i["category"] for i in items}
-    assert all(isinstance(i["id"], int) and i["title"] for i in items)
+    assert all(isinstance(i["id"], int) and i["title"] and i["cover"] for i in items)
 
 
 def test_seasonal_invalid() -> None:
@@ -103,4 +103,4 @@ def test_schedule() -> None:
     assert len(days) == 7
     items = [i for d in days for i in d["items"]]
     assert len(items) > 0
-    assert all(i["title"] and i["episodes"] for i in items)
+    assert all(i["title"] and i["episodes"] and i["cover"] for i in items)

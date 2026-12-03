@@ -32,9 +32,11 @@ def _rank(card: Tag, cls: str) -> int | None:
 def _base(card: Tag) -> dict[str, Any]:
     btn = card.select_one("[data-id]")
     img = card.select_one("img")
+    # cards past the first few are lazy-loaded: the url is in data-src
+    cover = img and (img.get("src") or img.get("data-src"))
     return {
         "id": int(n) if btn and (n := str(btn["data-id"])).isdigit() else None,
-        "cover": str(img["src"]) if img and img.has_attr("src") else None,
+        "cover": str(cover) if cover else None,
     }
 
 
